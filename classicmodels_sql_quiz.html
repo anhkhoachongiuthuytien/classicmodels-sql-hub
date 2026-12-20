@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Quiz 106 Câu: Đề PDF + 82 Bài ClassicModels</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    pre code {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .tab-strip::-webkit-scrollbar { height: 5px; }
+    .tab-strip::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+  </style>
+
+  <style id="standalone-theme">
+    :root {
+      --background: #0f172a;
+      --content: #0f172a;
+      --card: #1e293b;
+      --card-border: #334155;
+      --border: #334155;
+      --secondary: #0b1220;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #38bdf8;
+      --primary-foreground: #0f172a;
+      --link: #38bdf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+    html.light {
+      --background: #f8fafc;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #e2e8f0;
+      --secondary: #f1f5f9;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --link: #0284c7;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Be Vietnam Pro", sans-serif;
+    }
+  </style>
+
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-3 flex items-center justify-between text-xs">
+    <a href="./index.html" class="text-[var(--link)] hover:underline font-medium">← Trang chủ bộ ôn tập</a>
+    <button id="standalone-theme-btn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer hover:bg-[var(--secondary)] transition">
+      Chế độ sáng / tối
+    </button>
+  </div>
+  <script>
+    (function(){
+      var key = 'cm_hub_theme';
+      if (localStorage.getItem(key) === 'light') document.documentElement.classList.add('light');
+      document.getElementById('standalone-theme-btn').onclick = function(){
+        document.documentElement.classList.toggle('light');
+        localStorage.setItem(key, document.documentElement.classList.contains('light') ? 'light' : 'dark');
+      };
+    })();
+  </script>
+
+  <div class="max-w-4xl mx-auto px-4 py-5 sm:px-6 sm:py-7 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+            Trọn Bộ Ôn Thi CSDL · 106 Câu Chia 9 Phần
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-[var(--foreground)] leading-snug">
+            Đề Quiz Của Bạn (24 câu) + Toàn Bộ 82 Câu ClassicModels
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Phần 1–2: Trắc nghiệm đúng từng câu trong file PDF (thiếu Q8, Q22 do bản chụp). Phần 3–9: Đủ 82 bài ClassicModels có ô gõ SQL, gợi ý bảng/từ khóa, đáp án chuẩn &amp; tự chấm tiến độ.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-center">
+            <div class="text-xs text-[var(--muted-foreground)]">Hoàn thành</div>
+            <div id="global-score" class="text-sm font-bold font-mono tabular-nums text-[var(--foreground)]">0 / 106</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="global-progress-label">Đã làm 0 / 106 câu · Đúng/Đạt: 0</span>
+          <button id="btn-reset-all" type="button" class="text-[var(--link)] hover:underline cursor-pointer">
+            Làm lại toàn bộ 106 câu
+          </button>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 9 Section Tabs -->
+    <nav class="tab-strip flex gap-2 overflow-x-auto pb-1.5" id="section-tabs" aria-label="9 phần bài tập"></nav>
+
+    <!-- Active Section Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0 space-y-0.5">
+          <h2 id="section-title" class="text-base font-bold text-[var(--foreground)]"></h2>
+          <p id="section-desc" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <span id="section-stat" class="shrink-0 px-2.5 py-1 rounded-md bg-[var(--secondary)] text-xs font-mono tabular-nums text-[var(--foreground)]"></span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Tìm nhanh trong phần này (vd: payment, NULL, 2004)..."
+          class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+        />
+        <button id="btn-filter-star" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer transition">
+          Chỉ câu ⭐ sát đề
+        </button>
+        <button id="btn-filter-wrong" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer transition">
+          Chỉ câu sai / cần ôn
+        </button>
+        <button id="btn-reset-section" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer transition">
+          Reset phần này
+        </button>
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <main id="quiz-container" class="space-y-4"></main>
+
+    <!-- Bottom Section Nav -->
+    <footer class="flex items-center justify-between pt-2 pb-8">
+      <button id="btn-prev-sec" type="button" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed">
+        ← Phần trước
+      </button>
+      <span id="footer-sec-indicator" class="text-xs text-[var(--muted-foreground)] font-mono"></span>
+      <button id="btn-next-sec" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed">
+        Phần tiếp theo →
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    const PDF_SECTIONS = [
+      {
+        id: 'pdf_mcq',
+        type: 'mcq',
+        short: 'P1. Đề PDF — Lý thuyết (19)',
+        title: 'Phần 1: Đề Quiz Của Bạn — Trắc Nghiệm SQL (Q1–Q7, Q9–Q20)',
+        desc: 'Nguyên văn 19 câu lý thuyết từ file PDF bạn gửi (bản chụp thiếu Q8 và chụp lặp Q7). Chọn đáp án để chấm ngay.',
+        questions: [
+          {
+            id: 'pdf_q1', num: 1, star: true, tag: 'Question 1 · CONCAT_WS',
+            prompt: 'Cho câu lệnh sau, kết quả là gì?',
+            code: "SELECT CONCAT_WS('-', 'A', NULL, 'B');",
+            options: ['A-NULL-B', 'NULL', 'A-B', 'A--B'],
+            answer: 2,
+            explain: "CONCAT_WS (Concatenate With Separator) tự động bỏ qua mọi giá trị NULL ở các tham số sau dấu phân cách → chỉ nối 'A' và 'B' thành 'A-B'."
+          },
+          {
+            id: 'pdf_q2', num: 2, star: true, tag: 'Question 2 · LIMIT',
+            prompt: 'Truy vấn nào lấy 5 khách hàng có creditLimit cao thứ 6 → thứ 10?',
+            options: [
+              'SELECT customerName, creditLimit FROM customers ORDER BY creditLimit DESC LIMIT 5,5;',
+              'SELECT customerName, creditLimit FROM customers ORDER BY creditLimit LIMIT 5 OFFSET 5;',
+              'SELECT customerName, creditLimit FROM customers ORDER BY creditLimit DESC LIMIT 6,10;',
+              'SELECT customerName, creditLimit FROM customers LIMIT 5 OFFSET 5 ORDER BY creditLimit DESC;'
+            ],
+            answer: 0,
+            explain: "Sắp giảm dần (DESC) rồi LIMIT 5,5 (bỏ qua 5 dòng đầu, lấy 5 dòng tiếp theo: thứ 6→10). Câu B thiếu DESC, câu C lấy 10 dòng từ vị trí 7, câu D sai thứ tự đặt LIMIT trước ORDER BY."
+          },
+          {
+            id: 'pdf_q3', num: 3, star: true, tag: 'Question 3 · CONCAT & NULL',
+            prompt: 'Kết quả của câu lệnh sau là gì?',
+            code: "SELECT CONCAT('SQL', NULL, '2025');",
+            options: ['SQL NULL 2025', 'SQL2025', 'Lỗi cú pháp', 'NULL'],
+            answer: 3,
+            explain: "Trong MySQL, hàm CONCAT trả về NULL ngay khi có bất kỳ đối số nào là NULL."
+          },
+          {
+            id: 'pdf_q4', num: 4, star: true, tag: 'Question 4 · Aggregate',
+            prompt: 'Khi sử dụng GROUP BY, các hàm nhóm (Aggregate Functions) sẽ bỏ qua giá trị nào khi tính toán (ngoại trừ hàm COUNT(*))?',
+            options: ['Giá trị trùng lặp', 'Giá trị chuỗi rỗng', 'Giá trị NULL', 'Giá trị 0'],
+            answer: 2,
+            explain: "Các hàm SUM, AVG, MIN, MAX, COUNT(col) đều bỏ qua giá trị NULL (nhưng vẫn tính số 0, chuỗi rỗng và giá trị trùng). Chỉ COUNT(*) đếm cả dòng NULL."
+          },
+          {
+            id: 'pdf_q5', num: 5, star: true, tag: 'Question 5 · HAVING vs WHERE',
+            prompt: 'Câu nào sau đây hợp lệ?',
+            options: [
+              'SELECT dept_id, COUNT(*) AS total FROM employee WHERE total > 5 GROUP BY dept_id;',
+              'SELECT COUNT(*) WHERE dept_id > 5;',
+              'SELECT dept_id, COUNT(*) AS total FROM employee GROUP BY dept_id HAVING total > 5;',
+              'SELECT dept_id FROM employee WHERE COUNT(*) > 5;'
+            ],
+            answer: 2,
+            explain: "Lọc trên kết quả hàm nhóm (COUNT) phải dùng HAVING sau GROUP BY; MySQL cho phép dùng alias total trong HAVING. WHERE không dùng được hàm nhóm hay alias của SELECT."
+          },
+          {
+            id: 'pdf_q6', num: 6, star: true, tag: 'Question 6 · COUNT',
+            prompt: 'Cho bảng có 5 dòng, trong đó cột salary có 2 giá trị NULL. Kết quả của câu lệnh: SELECT COUNT(salary), COUNT(*) FROM employee; là gì?',
+            options: ['3 | 5', '5 | 5', '3 | 3', '5 | 3'],
+            answer: 0,
+            explain: "COUNT(salary) bỏ qua 2 giá trị NULL → 5 - 2 = 3. COUNT(*) đếm toàn bộ số dòng của bảng → 5."
+          },
+          {
+            id: 'pdf_q7', num: 7, star: true, tag: 'Question 7 · GROUP BY + HAVING',
+            prompt: 'Truy vấn nào đúng để tìm các phòng ban có tổng lương lớn hơn 10000?',
+            options: [
+              'SELECT dept_id FROM employee HAVING salary > 10000;',
+              'SELECT dept_id, SUM(salary) FROM employee GROUP BY dept_id HAVING SUM(salary) > 10000;',
+              'SELECT SUM(salary) FROM employee WHERE dept_id > 10000;',
+              'SELECT dept_id, SUM(salary) FROM employee WHERE SUM(salary) > 10000 GROUP BY dept_id;'
+            ],
+            answer: 1,
+            explain: "Phải gom theo dept_id (GROUP BY dept_id) rồi lọc tổng lương của từng nhóm bằng HAVING SUM(salary) > 10000."
+          },
+          {
+            id: 'pdf_q9', num: 9, star: false, tag: 'Question 9 · Derived Attribute',
+            prompt: 'Thuộc tính suy diễn (Derived Attribute) trong kết quả truy vấn SQL có đặc điểm nào sau đây?',
+            options: [
+              'Không thể đặt bí danh (Alias)',
+              'Chỉ tồn tại tạm thời trong kết quả truy vấn tại thời điểm chạy',
+              'Được lưu trữ vật lý trong ổ cứng database',
+              'Phải được định nghĩa bằng lệnh ALTER TABLE trước khi dùng'
+            ],
+            answer: 1,
+            explain: "Thuộc tính suy diễn (tính từ biểu thức trong SELECT) chỉ xuất hiện tạm thời trong bảng kết quả lúc chạy truy vấn, không lưu vật lý trong CSDL."
+          },
+          {
+            id: 'pdf_q10', num: 10, star: true, tag: 'Question 10 · LEFT JOIN',
+            prompt: 'Truy vấn nào đúng để lấy tất cả khách hàng kể cả chưa có đơn hàng?',
+            options: [
+              'SELECT * FROM Customers c INNER JOIN Orders o ON c.customer_id = o.customer_id;',
+              'SELECT * FROM Orders o LEFT JOIN Customers c ON c.customer_id = o.customer_id;',
+              'SELECT * FROM Customers c LEFT JOIN Orders o ON c.customer_id = o.customer_id;',
+              'SELECT * FROM Customers GROUP BY Orders;'
+            ],
+            answer: 2,
+            explain: "Đặt Customers ở bên trái của LEFT JOIN sẽ giữ nguyên tất cả khách hàng (khách chưa có đơn sẽ có các cột bên Orders là NULL)."
+          },
+          {
+            id: 'pdf_q11', num: 11, star: true, tag: 'Question 11 · ALTER TABLE',
+            prompt: 'Câu lệnh nào thay đổi kiểu dữ liệu cột age từ INT sang SMALLINT?',
+            options: [
+              'ALTER TABLE users MODIFY COLUMN age SMALLINT;',
+              'ALTER TABLE users UPDATE COLUMN age SMALLINT;',
+              'ALTER TABLE users ALTER COLUMN age SMALLINT;',
+              'ALTER TABLE users CHANGE TYPE age SMALLINT;'
+            ],
+            answer: 0,
+            explain: "Trong MySQL, lệnh sửa kiểu dữ liệu cột là ALTER TABLE <tên_bảng> MODIFY COLUMN <tên_cột> <kiểu_mới>;."
+          },
+          {
+            id: 'pdf_q12', num: 12, star: true, tag: 'Question 12 · Subquery',
+            prompt: 'Cho truy vấn sau, đây là loại truy vấn gì?',
+            code: "SELECT emp_name\nFROM Employee e\nWHERE salary > (\n  SELECT AVG(salary)\n  FROM Employee\n  WHERE dept_id = e.dept_id\n);",
+            options: [
+              'Truy vấn con tương quan',
+              'Truy vấn chéo',
+              'Truy vấn con không tương quan',
+              'Truy vấn lồng nhau'
+            ],
+            answer: 0,
+            explain: "Truy vấn con có tham chiếu tới bí danh e của truy vấn ngoài (WHERE dept_id = e.dept_id) → Truy vấn con tương quan (Correlated Subquery)."
+          },
+          {
+            id: 'pdf_q13', num: 13, star: true, tag: 'Question 13 · Subquery AVG',
+            prompt: 'Giả sử có bảng Employee(emp_id, emp_name, dept_id, salary) và Department(dept_id, dept_name). Truy vấn nào đúng để tìm nhân viên có lương lớn hơn lương trung bình?',
+            options: [
+              'SELECT * FROM Employee WHERE salary > AVG(salary);',
+              'SELECT * FROM Employee GROUP BY AVG(salary);',
+              'SELECT * FROM Employee WHERE salary > ( SELECT AVG(salary) FROM Employee );',
+              'SELECT AVG(salary) FROM Employee WHERE salary > Employee;'
+            ],
+            answer: 2,
+            explain: "Không đặt trực tiếp AVG(salary) trong WHERE; phải bọc trong truy vấn con (SELECT AVG(salary) FROM Employee)."
+          },
+          {
+            id: 'pdf_q14', num: 14, star: true, tag: 'Question 14 · Subquery =',
+            prompt: 'Với lược đồ câu 13, truy vấn nào đúng để tìm nhân viên thuộc phòng ban "Sales"?',
+            options: [
+              "SELECT * FROM Employee WHERE dept_name = 'Sales';",
+              "SELECT * FROM Employee WHERE dept_id = ( SELECT dept_id FROM Department WHERE dept_name = 'Sales' );",
+              'SELECT dept_name FROM Employee;',
+              'SELECT * FROM Department WHERE dept_id = Employee;'
+            ],
+            answer: 1,
+            explain: "Bảng Employee chỉ có cột dept_id (không có dept_name), nên phải lấy dept_id từ bảng Department thông qua subquery (hoặc JOIN)."
+          },
+          {
+            id: 'pdf_q15', num: 15, star: true, tag: 'Question 15 · Thứ tự xử lý',
+            prompt: 'Cho truy vấn con tương quan sau, thứ tự xử lý đúng nhất là gì?',
+            code: "SELECT emp_name\nFROM Employee e\nWHERE salary > (\n  SELECT AVG(salary)\n  FROM Employee\n  WHERE dept_id = e.dept_id\n);",
+            options: [
+              'Subquery được thực hiện lại theo từng dòng của truy vấn ngoài',
+              'GROUP BY được thực hiện trước WHERE',
+              'Truy vấn ngoài chạy trước hoàn toàn, rồi mới chạy subquery',
+              'Subquery chạy một lần duy nhất trước truy vấn ngoài'
+            ],
+            answer: 0,
+            explain: "Truy vấn con tương quan dùng e.dept_id của truy vấn ngoài nên về mặt logic nó được thực thi lại cho mỗi dòng của bảng Employee e."
+          },
+          {
+            id: 'pdf_q16', num: 16, star: true, tag: 'Question 16 · Lỗi thứ tự',
+            prompt: 'Cho truy vấn sau, nguyên nhân lỗi là gì?',
+            code: "SELECT dept_id, COUNT(*) total\nFROM Employee\nGROUP BY dept_id\nWHERE total > 3;",
+            options: [
+              'COUNT không dùng với GROUP BY',
+              'WHERE không đứng sau GROUP BY',
+              'COUNT phải nằm trong ORDER BY',
+              'Alias không dùng được trong SELECT'
+            ],
+            answer: 1,
+            explain: "Theo cú pháp SQL, WHERE phải đứng TRƯỚC GROUP BY; để lọc điều kiện trên nhóm (total > 3) sau GROUP BY phải dùng HAVING."
+          },
+          {
+            id: 'pdf_q17', num: 17, star: true, tag: 'Question 17 · HAVING Alias',
+            prompt: 'Phát biểu đúng về truy vấn sau là gì?',
+            code: "SELECT dept_id, AVG(salary) avg_sal\nFROM Employee\nGROUP BY dept_id\nHAVING avg_sal > 5000;",
+            options: [
+              'Truy vấn lỗi vì HAVING không dùng alias',
+              'Truy vấn luôn trả về một dòng',
+              'Truy vấn hợp lệ trong MySQL',
+              'Truy vấn lỗi vì AVG không dùng với GROUP BY'
+            ],
+            answer: 2,
+            explain: "Khác với SQL chuẩn nghiêm ngặt ở một số HQT khác, MySQL mở rộng cho phép dùng alias của SELECT (avg_sal) ngay trong mệnh đề HAVING."
+          },
+          {
+            id: 'pdf_q18', num: 18, star: false, tag: 'Question 18 · NOT BETWEEN',
+            prompt: 'Cho truy vấn sau, ý nghĩa của điều kiện WHERE là gì?',
+            code: "SELECT *\nFROM Products\nWHERE price NOT BETWEEN 100 AND 200;",
+            options: [
+              'price =100 OR =200',
+              'price >=100 AND <=200',
+              'price <>100 AND <>200',
+              'price <100 OR >200'
+            ],
+            answer: 3,
+            explain: "BETWEEN 100 AND 200 là đoạn đóng [100, 200] (price >= 100 AND price <= 200). Phủ định NOT BETWEEN là price < 100 OR price > 200."
+          },
+          {
+            id: 'pdf_q19', num: 19, star: false, tag: 'Question 19 · DISTINCT',
+            prompt: 'Cho truy vấn: SELECT DISTINCT country FROM Customers; Ý nghĩa của câu truy vấn trên là gì?',
+            options: [
+              'Chỉ lấy một dòng đầu tiên',
+              'Chỉ lấy các quốc gia khác nhau',
+              'Sắp xếp theo country',
+              'Loại bỏ các dòng NULL'
+            ],
+            answer: 1,
+            explain: "DISTINCT loại bỏ các giá trị trùng lặp trong tập kết quả (lưu ý: nếu có nhiều dòng NULL thì DISTINCT giữ lại 1 dòng NULL, không loại bỏ NULL)."
+          },
+          {
+            id: 'pdf_q20', num: 20, star: false, tag: 'Question 20 · ORDER BY LIMIT',
+            prompt: 'Với bảng Products(product_id, product_name, price, category), truy vấn nào đúng để lấy 5 sản phẩm có giá cao nhất?',
+            options: [
+              'SELECT * FROM Products LIMIT DESC 5;',
+              'SELECT * FROM Products ORDER BY price DESC LIMIT 5;',
+              'SELECT * FROM Products LIMIT 5 ORDER BY price DESC;',
+              'SELECT * FROM Products GROUP BY price DESC LIMIT 5;'
+            ],
+            answer: 1,
+            explain: "Sắp xếp giảm dần theo price bằng ORDER BY price DESC, sau đó cắt 5 dòng đầu bằng LIMIT 5."
+          }
+        ]
+      },
+      {
+        id: 'pdf_prac',
+        type: 'mcq_sql',
+        short: 'P2. Đề PDF — Thực hành (5)',
+        title: 'Phần 2: Đề Quiz Của Bạn — Thực Hành ClassicModels (Q21, Q23–Q26)',
+        desc: 'Đủ 5 câu thực hành 1 điểm trong file PDF (bản chụp thiếu Q22). Đáp án đã chạy kiểm chứng trực tiếp trên dữ liệu classicmodels thật!',
+        questions: [
+          {
+            id: 'pdf_q21', num: 21, star: true, tag: 'Question 21 · 1 pt',
+            prompt: 'Sử dụng CSDL classicmodels. Viết truy vấn để hiển thị mã khách hàng, tên khách hàng và tổng số tiền hàng họ đã mua. Câu hỏi: Có bao nhiêu khách hàng có tổng tiền mua > 60000?',
+            options: ['75', '72', '73', '70'],
+            answer: 0,
+            hint: 'Bảng: customers, orders, orderdetails · Kỹ thuật: JOIN, GROUP BY, SUM(quantityOrdered * priceEach), HAVING',
+            explain: 'Chạy trên dữ liệu classicmodels chuẩn cho ra đúng 75 khách hàng có tổng tiền hàng đã đặt > 60,000.',
+            solution: "SELECT c.customerNumber, c.customerName,\n       SUM(od.quantityOrdered * od.priceEach) AS total_spent\nFROM customers c\nJOIN orders o ON c.customerNumber = o.customerNumber\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nGROUP BY c.customerNumber, c.customerName\nHAVING total_spent > 60000;\n-- Số dòng trả về: 75"
+          },
+          {
+            id: 'pdf_q23', num: 23, star: true, tag: 'Question 23 · 1 pt',
+            prompt: 'Sử dụng CSDL classicmodels. Viết truy vấn hiển thị thông tin khách hàng có tỷ lệ nợ >= 0.3, biết tỉ lệ nợ = (tổng tiền mua - tổng tiền đã thanh toán) / tổng tiền mua. Câu hỏi: Khách hàng nào có tỉ lệ nợ bằng 0.365?',
+            options: [
+              'Salzburg Collectables',
+              'Scandinavian Gift Ideas',
+              'Souveniers And Things Co.',
+              'Gifts4AllAges.com'
+            ],
+            answer: 1,
+            hint: 'Bảng: customers, orders, orderdetails, payments · BẮT BUỘC tách 2 CTE/Derived Table (tổng mua riêng, tổng trả riêng) rồi mới JOIN để không bị nhân dòng!',
+            explain: 'Kết quả thật trên classicmodels: Souveniers And Things Co. = 0.3155 | Scandinavian Gift Ideas = 0.3652 (~0.365) | Salzburg Collectables = 0.3813 | Gifts4AllAges.com = 0.6024.',
+            solution: "WITH mua AS (\n  SELECT o.customerNumber,\n         SUM(od.quantityOrdered * od.priceEach) AS tong_mua\n  FROM orders o\n  JOIN orderdetails od ON o.orderNumber = od.orderNumber\n  GROUP BY o.customerNumber\n),\ntra AS (\n  SELECT customerNumber, SUM(amount) AS tong_tra\n  FROM payments\n  GROUP BY customerNumber\n)\nSELECT c.customerNumber, c.customerName,\n       ROUND((m.tong_mua - COALESCE(t.tong_tra, 0)) / m.tong_mua, 3) AS ti_le_no\nFROM customers c\nJOIN mua m ON c.customerNumber = m.customerNumber\nLEFT JOIN tra t ON c.customerNumber = t.customerNumber\nWHERE (m.tong_mua - COALESCE(t.tong_tra, 0)) / m.tong_mua >= 0.3\nORDER BY ti_le_no;\n-- Scandinavian Gift Ideas = 0.365 (0.3652)"
+          },
+          {
+            id: 'pdf_q24', num: 24, star: true, tag: 'Question 24 · 1 pt',
+            prompt: 'Sử dụng CSDL classicmodels. Viết truy vấn hiển thị mã khách hàng, tên khách hàng, số lần mua hàng (frequency) và tổng giá trị mua hàng của từng khách hàng tính đến ngày 30/04/2005. Câu hỏi: Có bao nhiêu khách hàng có số lần mua hàng (frequency) nhiều hơn 10 lần?',
+            options: ['16', '93', '23', '2'],
+            answer: 3,
+            hint: "Bảng: customers, orders, orderdetails · Chú ý định dạng '2005-04-30' và dùng COUNT(DISTINCT o.orderNumber)!",
+            explain: 'Đếm số đơn hàng khác nhau (COUNT(DISTINCT o.orderNumber)) tính đến 2005-04-30 cho ra đúng 2 khách hàng có frequency > 10 (Euro+ Shopping Channel và Mini Gifts Distributors Ltd.).',
+            solution: "SELECT c.customerNumber, c.customerName,\n       COUNT(DISTINCT o.orderNumber) AS frequency,\n       SUM(od.quantityOrdered * od.priceEach) AS total_value\nFROM customers c\nJOIN orders o ON c.customerNumber = o.customerNumber\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nWHERE o.orderDate <= '2005-04-30'\nGROUP BY c.customerNumber, c.customerName\nHAVING frequency > 10;\n-- Số dòng trả về: 2"
+          },
+          {
+            id: 'pdf_q25', num: 25, star: true, tag: 'Question 25 · 1 pt',
+            prompt: 'Sử dụng CSDL classicmodels. Viết lệnh SQL hiển thị tên khách hàng và tổng số tiền khách hàng đã mua. Có bao nhiêu khách hàng có tiền mua lớn hơn mức trung bình tiền mua của cả hệ thống?',
+            options: ['32', '15', '17', '30'],
+            answer: 0,
+            hint: 'Dùng CTE / Derived Table tính tổng tiền mua của từng khách trước, rồi lọc WHERE total_spent > (SELECT AVG(total_spent) FROM ...).',
+            explain: 'Tính tổng tiền mua của 98 khách hàng đã phát sinh đơn hàng, sau đó lọc các khách lớn hơn AVG(total_spent) cho ra đúng 32 khách hàng.',
+            solution: "WITH tong_khach AS (\n  SELECT c.customerNumber, c.customerName,\n         SUM(od.quantityOrdered * od.priceEach) AS total_spent\n  FROM customers c\n  JOIN orders o ON c.customerNumber = o.customerNumber\n  JOIN orderdetails od ON o.orderNumber = od.orderNumber\n  GROUP BY c.customerNumber, c.customerName\n)\nSELECT customerName, total_spent\nFROM tong_khach\nWHERE total_spent > (SELECT AVG(total_spent) FROM tong_khach);\n-- Số dòng trả về: 32"
+          },
+          {
+            id: 'pdf_q26', num: 26, star: true, tag: 'Question 26 · 1 pt',
+            prompt: 'Sử dụng CSDL classicmodels. Trong tháng 9 năm 2004 có bao nhiêu khoản thanh toán (truy vấn từ bảng payments) lớn hơn 1.5 lần mức trung bình của tháng và năm đó?',
+            options: ['3', '5', '6', '4'],
+            answer: 3,
+            hint: 'Bảng: payments · Lọc YEAR(paymentDate) = 2004 AND MONTH(paymentDate) = 9 ở cả truy vấn ngoài và subquery tính AVG.',
+            explain: 'Trong tháng 09/2004 có đúng 4 khoản thanh toán lớn hơn 1.5 lần mức trung bình của chính tháng 09/2004.',
+            solution: "SELECT *\nFROM payments\nWHERE YEAR(paymentDate) = 2004\n  AND MONTH(paymentDate) = 9\n  AND amount > 1.5 * (\n    SELECT AVG(amount)\n    FROM payments\n    WHERE YEAR(paymentDate) = 2004\n      AND MONTH(paymentDate) = 9\n  );\n-- Số dòng trả về: 4"
+          }
+        ]
+      }
+    ];
+
+    const CM82_SECTIONS = [{"id":"se","type":"sql","short":"P3. Một bảng (15)","title":"Phần 3: ClassicModels — Truy Vấn 1 Bảng (15 câu)","desc":"Truy vấn 1 bảng: SELECT, WHERE, ORDER BY, COUNT, SUM, AVG, CONCAT, GROUP BY.","questions":[{"id":"se_1","num":1,"star":false,"prompt":"Liệt kê danh sách các văn phòng (offices) sắp xếp theo quốc gia (country), bang (state) và thành phố (city).","hint":"Bảng: offices · Kỹ thuật: ORDER BY","solution":"SELECT *\nFROM offices\nORDER BY country , state , city;"},{"id":"se_2","num":2,"star":false,"prompt":"Công ty hiện có tổng cộng bao nhiêu nhân viên (employees)?","hint":"Bảng: employees · Kỹ thuật: DISTINCT","solution":"SELECT COUNT(DISTINCT employeeNumber) AS num_of_employees\nFROM employees;"},{"id":"se_3","num":3,"star":false,"prompt":"Tổng số tiền thanh toán (payments) đã nhận được là bao nhiêu?","hint":"Bảng: payments","solution":"SELECT SUM(amount) AS total_payments\nFROM payments;"},{"id":"se_4","num":4,"star":false,"prompt":"Liệt kê các dòng sản phẩm (productlines) có tên chứa từ 'Cars'.","hint":"Bảng: productlines · Kỹ thuật: LIKE","solution":"SELECT productLine AS 'Cars'\nFROM productlines\nWHERE productLine LIKE '%Cars%';"},{"id":"se_5","num":5,"star":true,"prompt":"Báo cáo tổng số tiền thanh toán trong ngày 28/10/2004.","hint":"Bảng: payments","solution":"SELECT SUM(amount) AS 'Amount for 28th oct 2004'\nFROM payments\nWHERE paymentDate = '2004-10-28';"},{"id":"se_6","num":6,"star":true,"prompt":"Liệt kê các khoản thanh toán có giá trị lớn hơn 100.000 đô la.","hint":"Bảng: payments · Kỹ thuật: ORDER BY","solution":"SELECT *\nFROM payments\nWHERE amount > 100000\nORDER BY amount DESC;"},{"id":"se_7","num":7,"star":false,"prompt":"Liệt kê các sản phẩm thuộc từng dòng sản phẩm (productLine).","hint":"Bảng: products · Kỹ thuật: ORDER BY","solution":"SELECT productName, productLine\nFROM products\nORDER BY productLine;"},{"id":"se_8","num":8,"star":true,"prompt":"Có bao nhiêu sản phẩm trong mỗi dòng sản phẩm (productLine)?","hint":"Bảng: products · Kỹ thuật: GROUP BY, ORDER BY","solution":"SELECT COUNT(productCode) AS num_of_products, productLine\nFROM products\nGROUP BY productLine\nORDER BY num_of_products DESC;"},{"id":"se_9","num":9,"star":false,"prompt":"Khoản thanh toán nhỏ nhất đã nhận được là bao nhiêu?","hint":"Bảng: payments","solution":"SELECT MIN(amount) AS minimum_payment\nFROM payments;"},{"id":"se_10","num":10,"star":true,"prompt":"Liệt kê tất cả các khoản thanh toán có giá trị lớn hơn 2 lần mức thanh toán trung bình.","hint":"Bảng: payments · Kỹ thuật: SUBQUERY / CTE","solution":"SELECT amount\nFROM payments\nWHERE amount > 2 * (\n\tSELECT AVG(amount)\n\tFROM payments\n);"},{"id":"se_11","num":11,"star":false,"prompt":"Tỷ lệ phần trăm chênh lệch (markup) trung bình giữa giá niêm yết (MSRP) so với giá nhập (buyPrice) là bao nhiêu?","hint":"Bảng: products","solution":"SELECT AVG((MSRP - buyPrice) / MSRP) * 100 AS 'Average Percentage Markup'\nFROM products;"},{"id":"se_12","num":12,"star":false,"prompt":"ClassicModels đang bán bao nhiêu sản phẩm khác nhau?","hint":"Bảng: products · Kỹ thuật: DISTINCT","solution":"SELECT COUNT(DISTINCT productName) AS 'Distinct Product'\nFROM products;"},{"id":"se_13","num":13,"star":true,"prompt":"Liệt kê tên và thành phố của các khách hàng chưa có nhân viên kinh doanh phụ trách (salesRepEmployeeNumber là NULL).","hint":"Bảng: customers","solution":"SELECT customerName, city\nFROM customers\nWHERE salesRepEmployeeNumber IS NULL;"},{"id":"se_14","num":14,"star":true,"prompt":"Liệt kê tên các quản lý cấp cao có chức danh chứa 'VP' hoặc 'Manager' (dùng hàm CONCAT để ghép họ và tên thành một cột).","hint":"Bảng: employees · Kỹ thuật: LIKE, CONCAT","solution":"SELECT CONCAT(firstName, ' ', lastName) AS full_name\nFROM employees\nWHERE jobTitle LIKE '%VP%' OR jobTitle LIKE '%Manager%';"},{"id":"se_15","num":15,"star":true,"prompt":"Những đơn hàng nào có tổng giá trị lớn hơn 5.000 đô la?","hint":"Bảng: orderdetails · Kỹ thuật: GROUP BY, HAVING, ORDER BY","solution":"SELECT orderNumber, SUM(quantityOrdered * priceEach) AS 'Value' \nFROM orderdetails\nGROUP BY orderNumber\nHAVING Value > 5000\nORDER BY Value DESC;"}]},{"id":"otm","type":"sql","short":"P4. Quan hệ 1–N (10)","title":"Phần 4: ClassicModels — Quan Hệ 1–N (10 câu)","desc":"Quan hệ 1–N: JOIN 2 bảng, LEFT JOIN tìm sản phẩm chưa bán, tổng thanh toán theo khách.","questions":[{"id":"otm_1","num":1,"star":false,"prompt":"Liệt kê nhân viên phụ trách tài khoản của từng khách hàng.","hint":"Bảng: customers, employees · Kỹ thuật: JOIN, CONCAT","solution":"SELECT c.customername, CONCAT(e.firstname, ' ', e.lastname) AS 'Account Representative'\nFROM customers c\nJOIN employees e ON c.salesrepemployeenumber = e.employeenumber;"},{"id":"otm_2","num":2,"star":true,"prompt":"Báo cáo tổng số tiền thanh toán của khách hàng 'Atelier graphique'.","hint":"Bảng: customers, payments · Kỹ thuật: JOIN","solution":"SELECT SUM(p.amount) AS total_payments, c.customername\nFROM payments p\nJOIN customers c ON p.customernumber = c.customernumber\nWHERE c.customername = 'Atelier graphique';"},{"id":"otm_3","num":3,"star":true,"prompt":"Báo cáo tổng số tiền thanh toán theo từng ngày (paymentDate).","hint":"Bảng: payments · Kỹ thuật: GROUP BY, ORDER BY","solution":"SELECT SUM(amount) AS total_payments, paymentDate\nFROM payments\nGROUP BY paymentDate\nORDER BY total_payments DESC;"},{"id":"otm_4","num":4,"star":true,"prompt":"Liệt kê các sản phẩm chưa từng được bán lần nào.","hint":"Bảng: orderdetails, products · Kỹ thuật: EXISTS, SUBQUERY / CTE","solution":"SELECT *\nFROM products p\nWHERE NOT EXISTS (\n\tSELECT *\n\tFROM orderdetails o\n\tWHERE p.productcode = o.productcode\n);"},{"id":"otm_5","num":5,"star":true,"prompt":"Liệt kê tổng số tiền đã thanh toán của từng khách hàng.","hint":"Bảng: customers, orders, orderdetails · Kỹ thuật: JOIN, GROUP BY, ORDER BY, ROUND","solution":"SELECT c.customerName, o.ordernumber, ROUND(SUM(od.quantityOrdered * od.priceEach), 2) AS amount_paid\nFROM customers c\nJOIN orders o ON c.customernumber = o.customernumber\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nGROUP BY o.ordernumber, c.customerName\nORDER BY amount_paid DESC;"},{"id":"otm_6","num":6,"star":false,"prompt":"Khách hàng 'Herkku Gifts' đã đặt bao nhiêu đơn hàng?","hint":"Bảng: customers, orders, orderdetails, products · Kỹ thuật: JOIN, GROUP BY, SUBQUERY / CTE","solution":"SELECT COUNT(o.ordernumber) AS 'orders', c.customerName\nFROM orders o\t\nJOIN customers c ON o.customernumber = c.customernumber\nWHERE c.customername = 'Herkku Gifts'\nGROUP BY c.customername;\n\n/* Whats the quantity of products ordered by Herkku Gifts? */\n\nSELECT SUM(od.quantityOrdered) AS total_quantity, c.customerName\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN customers c ON o.customerNumber = c.customerNumber\nWHERE c.customerName = 'Herkku Gifts'\nGROUP BY c.customerName;"},{"id":"otm_7","num":7,"star":false,"prompt":"Những nhân viên nào đang làm việc tại văn phòng 'Boston'?","hint":"Bảng: employees, offices · Kỹ thuật: JOIN, IN, CONCAT, SUBQUERY / CTE","solution":"SELECT CONCAT(e.firstname, ' ', e.lastname) AS employee_name, o.city\nFROM employees e\nJOIN offices o ON e.officecode = o.officecode\nWHERE o.city = 'Boston';\n\nSELECT CONCAT(e.firstname, ' ', e.lastname) AS employee_name\nFROM employees e\nWHERE e.officecode IN (\nSELECT o.officecode\nFROM offices o\nWHERE o.city = 'Boston');"},{"id":"otm_8","num":8,"star":true,"prompt":"Liệt kê các khoản thanh toán lớn hơn 100.000 đô la, sắp xếp sao cho khách hàng thanh toán cao nhất đứng đầu.","hint":"Bảng: customers, payments · Kỹ thuật: JOIN, GROUP BY, ORDER BY","solution":"SELECT c.customerName, SUM(p.amount) AS high_payments\nFROM customers c\nJOIN payments p ON c.customernumber = p.customernumber\nWHERE p.amount > 100000\nGROUP BY c.customername\nORDER BY high_payments DESC;"},{"id":"otm_9","num":9,"star":true,"prompt":"Liệt kê tổng giá trị của các đơn hàng đang ở trạng thái 'On Hold'.","hint":"Bảng: orders, payments · Kỹ thuật: JOIN","solution":"SELECT SUM(p.amount) AS value, o.status\nFROM payments p\nJOIN orders o ON p.customernumber = o.customernumber\nWHERE o.status = 'On Hold';"},{"id":"otm_10","num":10,"star":true,"prompt":"Thống kê số lượng đơn hàng ở trạng thái 'On Hold' của từng khách hàng.","hint":"Bảng: customers, orders · Kỹ thuật: JOIN, GROUP BY","solution":"SELECT COUNT(*) AS orders_on_hold, c.customername\nFROM orders o \nJOIN customers c ON o.customernumber = c.customernumber\nWHERE o.status = 'On Hold'\nGROUP BY c.customername;"}]},{"id":"mtm","type":"sql","short":"P5. Quan hệ N–N (8)","title":"Phần 5: ClassicModels — Quan Hệ N–N (8 câu)","desc":"Quan hệ N–N: nối 3–4 bảng customers–orders–orderdetails–products, phép chia SQL.","questions":[{"id":"mtm_1","num":1,"star":false,"prompt":"Liệt kê các sản phẩm đã bán theo ngày đặt hàng (orderDate).","hint":"Bảng: orders, orderdetails, products · Kỹ thuật: JOIN, ORDER BY, DAYNAME","solution":"SELECT p.productName, o.orderDate, DAYNAME(o.orderDate) AS Day\nFROM products p\nJOIN orderdetails od ON p.productCode = od.productCode\nJOIN orders o ON od.orderNumber = o.orderNumber\nORDER BY o.orderDate DESC;"},{"id":"mtm_2","num":2,"star":false,"prompt":"Liệt kê các ngày đặt hàng theo thứ tự giảm dần đối với sản phẩm '1940 Ford Pickup Truck'.","hint":"Bảng: orders, orderdetails, products · Kỹ thuật: JOIN, ORDER BY, DISTINCT","solution":"SELECT DISTINCT(p.productName), o.orderDate\nFROM orders o\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nJOIN products p ON od.productCode = p.productCode\nWHERE p.productName = '1940 Ford Pickup Truck'\nORDER BY o.orderDate DESC;"},{"id":"mtm_3","num":3,"star":true,"prompt":"Liệt kê tên khách hàng và mã đơn hàng tương ứng đối với những đơn hàng có tổng giá trị lớn hơn 25.000 đô la.","hint":"Bảng: customers, orders, orderdetails · Kỹ thuật: JOIN, GROUP BY, HAVING, ORDER BY","solution":"SELECT c.customerName, o.orderNumber, SUM(od.quantityOrdered * od.priceEach) AS value\nFROM customers c\nJOIN orders o ON c.customerNumber = o.customerNumber\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nGROUP BY c.customerName, o.orderNumber \nHAVING value > 25000\nORDER BY value DESC;"},{"id":"mtm_4","num":4,"star":true,"prompt":"Có sản phẩm nào xuất hiện trong TẤT CẢ các đơn hàng hay không?","hint":"Bảng: orders, orderdetails · Kỹ thuật: JOIN, GROUP BY, HAVING, DISTINCT, SUBQUERY / CTE","solution":"SELECT od.productCode\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nGROUP BY od.productCode\nHAVING COUNT(DISTINCT o.orderNumber) = (SELECT COUNT(DISTINCT orderNumber) FROM orders);"},{"id":"mtm_5","num":5,"star":true,"prompt":"Liệt kê tên các sản phẩm được bán với giá (priceEach) thấp hơn 80% giá niêm yết (MSRP).","hint":"Bảng: orderdetails, products · Kỹ thuật: JOIN, ORDER BY","solution":"SELECT p.productName, p.MSRP, od.priceEach\nFROM products p\nJOIN orderdetails od ON p.productCode = od.productCode\nWHERE od.priceEach < (p.MSRP * 0.8)\nORDER BY p.MSRP;"},{"id":"mtm_6","num":6,"star":true,"prompt":"Liệt kê các sản phẩm được bán với mức lãi (markup) từ 100% trở lên (tức priceEach >= 2 * buyPrice).","hint":"Bảng: orderdetails, products · Kỹ thuật: JOIN","solution":"SELECT p.productName, 2*(p.buyPrice) AS twice_buy_price, od.priceEach\nFROM products p\t\nJOIN orderdetails od ON p.productcode = od.productcode\nWHERE od.priceEach > 2*(p.buyPrice);"},{"id":"mtm_7","num":7,"star":false,"prompt":"Liệt kê các sản phẩm được đặt mua vào ngày Thứ Hai (Monday).","hint":"Bảng: orders, orderdetails, products · Kỹ thuật: JOIN, DAYNAME","solution":"SELECT p.productName, DAYNAME(o.orderDate) AS day_of_the_week, o.orderDate\nFROM products p\nJOIN orderdetails od ON p.productCode = od.productCode\nJOIN orders o ON od.orderNumber = o.orderNumber\nWHERE DAYNAME(o.orderDate) = 'Monday';"},{"id":"mtm_8","num":8,"star":true,"prompt":"Số lượng tồn kho (quantityInStock) của các sản phẩm nằm trong các đơn hàng có trạng thái 'On Hold' là bao nhiêu?","hint":"Bảng: orders, orderdetails, products · Kỹ thuật: JOIN, ORDER BY, DISTINCT","solution":"SELECT DISTINCT p.productName, p.quantityInStock, o.status\nFROM orderDetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN products p ON od.productCode = p.productCode\nWHERE o.status = 'On Hold'\nORDER BY p.quantityInStock DESC;"}]},{"id":"re","type":"sql","short":"P6. RegExp (11)","title":"Phần 6: ClassicModels — Biểu Thức Chính Quy / LIKE (11 câu)","desc":"Tìm kiếm mẫu chuỗi bằng LIKE / REGEXP trên tên sản phẩm, khách hàng, nhân viên.","questions":[{"id":"re_1","num":1,"star":true,"prompt":"Tìm các sản phẩm có tên chứa từ 'Ford'.","hint":"Bảng: products · Kỹ thuật: LIKE","solution":"SELECT *\nFROM products\nWHERE productName LIKE '%Ford%';"},{"id":"re_2","num":2,"star":true,"prompt":"Liệt kê các sản phẩm có tên kết thúc bằng 'ship'.","hint":"Bảng: products · Kỹ thuật: LIKE","solution":"SELECT *\nFROM products\nWHERE productName LIKE '%ship';"},{"id":"re_3","num":3,"star":true,"prompt":"Thống kê số lượng khách hàng ở Đan Mạch (Denmark), Na Uy (Norway) và Thụy Điển (Sweden).","hint":"Bảng: customers · Kỹ thuật: IN","solution":"SELECT COUNT(*) AS number_of_customers\nFROM customers\nWHERE country IN ('Denmark', 'Norway', 'Sweden');"},{"id":"re_4","num":4,"star":false,"prompt":"Liệt kê các sản phẩm có mã (productCode) nằm trong khoảng từ 'S700_1000' đến 'S700_1499'.","hint":"Bảng: products · Kỹ thuật: ORDER BY","solution":"SELECT *\nFROM products\nWHERE RIGHT(productCode, 4) BETWEEN 1000 AND 1499\nORDER BY RIGHT(productCode, 4);"},{"id":"re_5","num":5,"star":false,"prompt":"Những khách hàng nào có chứa chữ số trong tên (customerName)?","hint":"Bảng: customers · Kỹ thuật: REGEXP","solution":"SELECT *\nFROM customers\nWHERE customerName REGEXP '[0-9]';"},{"id":"re_6","num":6,"star":false,"prompt":"Liệt kê tên các nhân viên có tên là 'Dianne' hoặc 'Diane'.","hint":"Bảng: employees · Kỹ thuật: IN","solution":"SELECT *\nFROM employees\nWHERE firstName IN ('Dianne', 'Diane');"},{"id":"re_7","num":7,"star":true,"prompt":"Liệt kê các sản phẩm có tên chứa từ 'ship' hoặc 'boat'.","hint":"Bảng: products · Kỹ thuật: REGEXP","solution":"SELECT *\nFROM products\nWHERE productName REGEXP ('ship'|'boat');"},{"id":"re_8","num":8,"star":false,"prompt":"Liệt kê các sản phẩm có mã (productCode) bắt đầu bằng 'S700'.","hint":"Bảng: products · Kỹ thuật: LIKE","solution":"SELECT *\nFROM products\nWHERE productCode LIKE 'S700%';"},{"id":"re_9","num":9,"star":false,"prompt":"Liệt kê tên các nhân viên có tên là 'Larry' hoặc 'Barry'.","hint":"Bảng: employees · Kỹ thuật: IN","solution":"SELECT  *\nFROM employees\nWHERE 'Larry' IN (lastName,firstName)\n      OR 'Barry' IN (lastName,firstName);"},{"id":"re_10","num":10,"star":false,"prompt":"Liệt kê tên các nhân viên có chứa ký tự không phải chữ cái trong tên.","hint":"Bảng: employees · Kỹ thuật: REGEXP, CONCAT","solution":"SELECT *\nFROM employees\nWHERE CONCAT(firstname, ' ', lastname) REGEXP '[0-9%@]';"},{"id":"re_11","num":11,"star":false,"prompt":"Liệt kê các nhà cung cấp (productVendor) có tên kết thúc bằng 'Diecast'.","hint":"Bảng: products · Kỹ thuật: LIKE","solution":"SELECT *\nFROM products\nWHERE productVendor LIKE '%Diecast';"}]},{"id":"gq","type":"sql","short":"P7. Tổng hợp (28)","title":"Phần 7: ClassicModels — Truy Vấn Tổng Hợp (28 câu)","desc":"Tổng hợp phân tích kinh doanh: doanh thu, lợi nhuận, tỷ lệ nợ, so sánh 2003 vs 2004, View/CTE.","questions":[{"id":"gq_1","num":1,"star":true,"prompt":"Ai là người đứng đầu tổ chức (không báo cáo cho ai, reportsTo IS NULL)?","hint":"Bảng: employees","solution":"SELECT *\nFROM employees\nWHERE reportsTo IS NULL;"},{"id":"gq_2","num":2,"star":true,"prompt":"Những nhân viên nào báo cáo trực tiếp cho 'William Patterson'?","hint":"Bảng: employees · Kỹ thuật: CONCAT, SUBQUERY / CTE","solution":"SELECT employeeNumber, firstName, lastName, jobTitle\nFROM employees\nWHERE reportsTo = (\n\tSELECT employeeNumber\n\tFROM employees\n\tWHERE LOWER(CONCAT(firstname, ' ', lastname)) = 'William Patterson'\n);"},{"id":"gq_3","num":3,"star":false,"prompt":"Liệt kê tất cả các sản phẩm mà khách hàng 'Herkku Gifts' đã mua.","hint":"Bảng: customers, orders, orderdetails, products · Kỹ thuật: JOIN, DISTINCT","solution":"SELECT DISTINCT p.productName\nFROM products p \nJOIN orderdetails od ON p.productCode = od.productCode\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN customers c ON o.customerNumber = c.customerNumber\nWHERE c.customerName = 'Herkku Gifts';"},{"id":"gq_4","num":4,"star":true,"prompt":"Tính tiền hoa hồng cho mỗi nhân viên kinh doanh (giả sử hoa hồng bằng 5% giá trị đơn hàng), sắp xếp theo họ (lastName) và tên (firstName).","hint":"Bảng: customers, orders, orderdetails, employees · Kỹ thuật: JOIN, GROUP BY, ORDER BY, CONCAT","solution":"SELECT SUM(od.priceEach * od.quantityOrdered * 0.05) AS comission, CONCAT(e.lastName, ' ', e.firstName) AS sales_representative\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN customers c ON o.customerNumber = c.customerNumber\nJOIN employees e ON c.salesRepEmployeeNumber = e.employeeNumber\nGROUP BY e.employeeNumber, e.lastName, e.firstName\nORDER BY e.lastName, e.firstName;"},{"id":"gq_5","num":5,"star":false,"prompt":"Khoảng cách số ngày giữa ngày đặt hàng gần nhất và ngày đặt hàng sớm nhất trong bảng orders là bao nhiêu?","hint":"Bảng: orders · Kỹ thuật: DATEDIFF","solution":"SELECT DATEDIFF(MAX(orderDate), MIN(orderDate)) AS days_difference\nFROM orders;"},{"id":"gq_6","num":6,"star":false,"prompt":"Tính thời gian trung bình giữa ngày đặt hàng (orderDate) và ngày giao hàng (shippedDate) của từng khách hàng, sắp xếp giảm dần theo chênh lệch lớn nhất.","hint":"Bảng: customers, orders · Kỹ thuật: JOIN, GROUP BY, ORDER BY, DATEDIFF","solution":"SELECT AVG(DATEDIFF(o.shippedDate, o.orderDate)) AS difference_in_days, o.customerNumber, c.customerName\nFROM orders o\nJOIN customers c ON o.customerNumber = c.customerNumber\nGROUP BY o.customerNumber, c.customerName\nORDER BY difference_in_days DESC;"},{"id":"gq_7","num":7,"star":true,"prompt":"Tổng giá trị của các đơn hàng được giao (shippedDate) trong tháng 8 năm 2004 là bao nhiêu?","hint":"Bảng: orders, orderdetails · Kỹ thuật: JOIN","solution":"SELECT SUM(od.priceEach * od.quantityOrdered) AS value_of_order\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nWHERE o.shippedDate BETWEEN '2004-08-01' AND '2004-08-31';"},{"id":"gq_8","num":8,"star":true,"prompt":"Tính tổng giá trị đặt hàng, tổng số tiền đã thanh toán và hiệu số giữa chúng cho từng khách hàng đối với các đơn đặt trong năm 2004 và thanh toán nhận được trong năm 2004 (Gợi ý: tạo View/CTE riêng cho tổng đặt và tổng trả).","hint":"Bảng: customers, orders, orderdetails, payments · Kỹ thuật: LEFT JOIN, GROUP BY, ORDER BY, CREATE VIEW, SUBQUERY / CTE","solution":"CREATE VIEW total_ordered AS\nSELECT \n    o.customerNumber,\n    SUM(od.priceEach * od.quantityOrdered) AS total_value_ordered\nFROM orders o\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nWHERE o.orderDate BETWEEN '2004-01-01' AND '2004-12-31'\nGROUP BY o.customerNumber;\n\nCREATE VIEW total_paid AS\nSELECT \n    customerNumber,\n    SUM(amount) AS total_amount_paid\nFROM payments\nWHERE paymentDate BETWEEN '2004-01-01' AND '2004-12-31'\nGROUP BY customerNumber;\n\nSELECT \n    o.customerNumber,\n    c.customerName,\n    COALESCE(o.total_value_ordered, 0) AS total_value_ordered,\n    COALESCE(p.total_amount_paid, 0) AS total_amount_paid,\n    COALESCE(o.total_value_ordered, 0) - COALESCE(p.total_amount_paid, 0) AS difference\nFROM total_ordered o\nLEFT JOIN total_paid p ON o.customerNumber = p.customerNumber\nJOIN customers c ON o.customerNumber = c.customerNumber\nORDER BY difference DESC;\n\n-- 2nd way to solve #8\nSELECT \n    o.customerNumber,\n    c.customerName,\n    SUM(od.priceEach * od.quantityOrdered) AS total_value_ordered,\n    SUM(p.amount) AS total_amount_paid,\n    SUM(od.priceEach * od.quantityOrdered) - SUM(p.amount) AS difference\nFROM orders o\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nJOIN customers c ON o.customerNumber = c.customerNumber\nLEFT JOIN payments p ON o.customerNumber = p.customerNumber\nWHERE o.orderDate BETWEEN '2004-01-01' AND '2004-12-31'\n  AND p.paymentDate BETWEEN '2004-01-01' AND '2004-12-31'\nGROUP BY o.customerNumber, c.customerName\nORDER BY difference DESC;"},{"id":"gq_9","num":9,"star":false,"prompt":"Liệt kê các nhân viên báo cáo cho những người báo cáo trực tiếp cho 'Diane Murphy' (dùng hàm CONCAT ghép họ và tên thành một cột).","hint":"Bảng: employees · Kỹ thuật: IN, CONCAT, SUBQUERY / CTE","solution":"CREATE OR REPLACE VIEW report_to_Murphy AS \nSELECT employeeNumber\nFROM employees\nWHERE reportsTo = (\nSELECT employeeNumber\nFROM employees\nWHERE CONCAT(firstName, ' ', lastName) = 'Diane Murphy');\n\nSELECT e.employeeNumber, CONCAT(e.firstName, ' ', e.lastName) AS full_name\nFROM employees e\nWHERE e.reportsTo IN (\nSELECT employeeNumber\nFROM report_to_Murphy);\n\n-- 2nd way to solve #9\nSELECT \n    e.employeeNumber, \n    CONCAT(e.firstName, ' ', e.lastName) AS full_name\nFROM employees e\nWHERE e.reportsTo IN (\n    SELECT employeeNumber\n    FROM employees\n    WHERE reportsTo = (\n        SELECT employeeNumber\n        FROM employees\n        WHERE CONCAT(firstName, ' ', lastName) = 'Diane Murphy'\n    )\n);"},{"id":"gq_10","num":10,"star":true,"prompt":"Tính tỷ lệ phần trăm giá trị của từng sản phẩm so với tổng giá trị tồn kho, sắp xếp theo tỷ lệ giảm dần (Gợi ý: tạo View/CTE trước).","hint":"Bảng: products · Kỹ thuật: JOIN, ORDER BY, ROUND, SUBQUERY / CTE","solution":"CREATE OR REPLACE VIEW total_inventory_value AS\nSELECT SUM(quantityInStock * buyPrice) AS total_value\nFROM products;\n\nCREATE OR REPLACE VIEW product_values AS\nSELECT (quantityInStock * buyPrice) AS product_value, productCode, productName\nFROM products;\n\nSELECT pv.productCode, pv.productName, pv.product_value, ROUND((pv.product_value / tiv.total_value) * 100, 2) AS percentage_value\nFROM product_values pv\nCROSS JOIN total_inventory_value tiv\nORDER BY percentage_value DESC;\n\n-- 2nd way to solve #10\nSELECT \n    productCode,\n    productName,\n    (quantityInStock * buyPrice) AS product_value,\n    ((quantityInStock * buyPrice) / (SELECT SUM(quantityInStock * buyPrice) FROM products)) * 100 AS percentage_value\nFROM products\nORDER BY percentage_value DESC;"},{"id":"gq_11","num":11,"star":false,"prompt":"(Hàm - Function) Viết hàm chuyển đổi mức tiêu hao nhiên liệu từ dặm/gallon (mpg) sang lít/100km.","hint":"Kỹ thuật: FUNCTION","solution":"DELIMITER $$\nCREATE FUNCTION mpg_to_l_per_100km(mpg DECIMAL(10,2)) -- Input parameter: mpg\nRETURNS DECIMAL(10,2)\t\t\t\t\t\t\t\t  -- Return type: DECIMAL(10,2)\nDETERMINISTIC\t\t\t\t\t\t\t\t\t\t  -- Function always produces the same result for the same input\nBEGIN\n\t-- Handle division by zero to avoid errors\n    IF mpg = 0 THEN\n\t\tRETURN NULL; -- Return NULL (or 0, if preferred) for MPG = 0\n    END IF;\n    -- Perform the conversion\n    RETURN 235.214583 / mpg;\nEND $$\nDELIMITER ;\n\nSELECT mpg_to_l_per_100km(25) AS liters_per_100km;"},{"id":"gq_12","num":12,"star":false,"prompt":"(Thủ tục - Procedure) Viết thủ tục tăng giá của một dòng sản phẩm chỉ định lên một tỷ lệ phần trăm cho trước.","hint":"Bảng: products · Kỹ thuật: PROCEDURE, CONCAT, SUBQUERY / CTE","solution":"DELIMITER $$\nCREATE PROCEDURE increase_price_by_category (\n\tIN product_category VARCHAR(50), -- Input: Category to update\n    IN percentage_increase DECIMAL(5,2) -- Input: Percentage increase\n)\nBEGIN\n\t-- Update the prices in the specified category\n    UPDATE products\n    SET buyPrice = buyPrice * (1 + (percentage_increase / 100))\n    WHERE productline = product_category;\n     -- Provide feedback\n     SELECT CONCAT('Prices updated for category: ', product_category, ' by ', percentage_increase, '%') AS result_message;\nEND $$\nDELIMITER ;\n\n-- Test and Call the procedure\nSELECT productCode, productName, productLine, buyPrice\nFROM products\nWHERE productLine = 'Motorcycles';\n\nCALL increase_price_by_category('Motorcycles', 10);\n\nSELECT productCode, productName, productLine, buyPrice\nFROM products\nWHERE productLine = 'Motorcycles';"},{"id":"gq_13","num":13,"star":true,"prompt":"Tổng giá trị các khoản thanh toán nhận được trong tháng 7 năm 2004 là bao nhiêu?","hint":"Bảng: payments","solution":"SELECT SUM(amount) AS total_July_2004_payments\nFROM payments\nWHERE paymentDate BETWEEN '2004-07-01' AND '2004-07-31';"},{"id":"gq_14","num":14,"star":true,"prompt":"Tính tỷ lệ giữa tổng giá trị thanh toán đã nhận so với tổng giá trị đơn hàng đặt trong từng tháng của năm 2004.","hint":"Bảng: orders, orderdetails, payments · Kỹ thuật: LEFT JOIN, RIGHT JOIN, GROUP BY, ORDER BY, YEAR, SUBQUERY / CTE","solution":"SELECT SUM(od.priceEach * od.quantityOrdered) AS total_order_value, MONTHNAME(o.orderDate) AS month, YEAR(o.orderDate) AS year\nFROM orders o\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nWHERE YEAR(o.orderDate) = '2004'\nGROUP BY year, month;\n\nSELECT SUM(amount) AS total_payments, MONTHNAME(paymentDate) AS month, YEAR(paymentDate) AS year\nFROM payments\nWHERE YEAR(paymentDate) = '2004'\nGROUP BY year, month;\n\nSELECT\n\tCOALESCE(p.month, o.month) AS month,\n    COALESCE(p.year, o.year) AS year,\n    COALESCE(total_payments, 0) AS total_payments,\n    COALESCE(total_order_value, 0) AS total_order_value,\n    COALESCE(total_payments, 0) / COALESCE(total_order_value, 1) AS payment_to_order_ratio\nFROM\n-- LEFT JOIN: All payments and matching orders\n(\n        SELECT \n            MONTHNAME(paymentDate) AS month,\n            YEAR(paymentDate) AS year,\n            SUM(amount) AS total_payments\n        FROM payments\n        WHERE YEAR(paymentDate) = 2004\n        GROUP BY year, month\n    ) p\nLEFT JOIN \n    (\n        SELECT \n            MONTHNAME(o.orderDate) AS month,\n            YEAR(o.orderDate) AS year,\n            SUM(od.priceEach * od.quantityOrdered) AS total_order_value\n        FROM orders o\n        JOIN orderdetails od ON o.orderNumber = od.orderNumber\n        WHERE YEAR(o.orderDate) = 2004\n        GROUP BY year, month\n    ) o\nON p.month = o.month AND p.year = o.year\n\nUNION\n\nSELECT \n    COALESCE(p.month, o.month) AS month,\n    COALESCE(p.year, o.year) AS year,\n    COALESCE(total_payments, 0) AS total_payments,\n    COALESCE(total_order_value, 0) AS total_order_value,\n    COALESCE(total_payments, 0) / COALESCE(total_order_value, 1) AS payment_to_order_ratio\nFROM \n    -- RIGHT JOIN: All orders and matching payments\n    (\n        SELECT \n            MONTHNAME(paymentDate) AS month,\n            YEAR(paymentDate) AS year,\n            SUM(amount) AS total_payments\n        FROM payments\n        WHERE YEAR(paymentDate) = 2004\n        GROUP BY year, month\n    ) p\nRIGHT JOIN \n    (\n        SELECT \n            MONTHNAME(o.orderDate) AS month,\n            YEAR(o.orderDate) AS year,\n            SUM(od.priceEach * od.quantityOrdered) AS total_order_value\n        FROM orders o\n        JOIN orderdetails od ON o.orderNumber = od.orderNumber\n        WHERE YEAR(o.orderDate) = 2004\n        GROUP BY year, month\n    ) o\nON p.month = o.month AND p.year = o.year\nORDER BY year, month;"},{"id":"gq_15","num":15,"star":true,"prompt":"Tính mức chênh lệch tổng tiền thanh toán nhận được giữa từng tháng của năm 2004 so với cùng tháng năm 2003.","hint":"Bảng: payments · Kỹ thuật: GROUP BY, ORDER BY, IN, YEAR, MONTH","solution":"SELECT \n    MONTHNAME(paymentDate) AS month,\n    MONTH(paymentDate) AS month_number,  -- Needed for correct ordering\n    SUM(CASE WHEN YEAR(paymentDate) = 2004 THEN amount ELSE 0 END) AS total_2004,\n    SUM(CASE WHEN YEAR(paymentDate) = 2003 THEN amount ELSE 0 END) AS total_2003,\n    SUM(CASE WHEN YEAR(paymentDate) = 2004 THEN amount ELSE 0 END) \n    - SUM(CASE WHEN YEAR(paymentDate) = 2003 THEN amount ELSE 0 END) AS difference\nFROM payments\nWHERE YEAR(paymentDate) IN (2003, 2004)\nGROUP BY month, month_number\nORDER BY month_number;"},{"id":"gq_16","num":16,"star":false,"prompt":"(Thủ tục - Procedure) Viết thủ tục báo cáo tổng giá trị đặt hàng trong một tháng và năm cụ thể của các khách hàng có tên chứa một chuỗi ký tự cho trước.","hint":"Bảng: customers, orders, orderdetails · Kỹ thuật: JOIN, GROUP BY, ORDER BY, LIKE, EXISTS, PROCEDURE","solution":"DROP PROCEDURE IF EXISTS amount_ordered;\nDELIMITER $$\nCREATE PROCEDURE amount_ordered (\n    IN month_input INT,    -- Month (as a number)\n    IN year_input INT,     -- Year (as a number)\n    IN customer_name_input VARCHAR(50)  -- Customer name filter\n)\nBEGIN\n    SELECT \n        SUM(od.priceEach * od.quantityOrdered) AS total_amount_ordered\n    FROM orders o\n    JOIN orderdetails od ON o.orderNumber = od.orderNumber\n    JOIN customers c ON o.customerNumber = c.customerNumber\n    WHERE YEAR(o.orderDate) = year_input\n    AND MONTH(o.orderDate) = month_input\n    AND c.customerName LIKE CONCAT('%', customer_name_input, '%');\nEND $$\nDELIMITER ;\n\nCALL amount_ordered(2, 2005, 'Euro+'); -- Expected output '120166.57999999999'\n\n-- check if procedure works\nSELECT c.customerName, MONTH(o.orderDate) AS month_number, YEAR(o.orderDate) AS year, SUM(od.priceEach * od.quantityOrdered) AS total_amount_ordered\nFROM customers c\nJOIN orders o ON c.customerNumber = o.customerNumber\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nGROUP BY c.customerName, MONTH(o.orderDate), YEAR(o.orderDate)\nORDER BY total_amount_ordered DESC;"},{"id":"gq_17","num":17,"star":false,"prompt":"(Thủ tục - Procedure) Viết thủ tục thay đổi hạn mức tín dụng (creditLimit) của tất cả khách hàng tại một quốc gia chỉ định theo một tỷ lệ phần trăm cho trước.","hint":"Bảng: customers · Kỹ thuật: EXISTS, PROCEDURE, CONCAT","solution":"DROP PROCEDURE IF EXISTS change_credit_limit;\nDELIMITER $$\nCREATE PROCEDURE change_credit_limit(\n\tIN country_name VARCHAR(50),\n    IN percentage_change DECIMAL(5,2)\n)\nBEGIN\n\tUPDATE customers\n\tSET creditLimit = creditLimit * (1 + (percentage_change / 100))\n\tWHERE country = country_name;\nSELECT CONCAT('Credit Limit updated for ', country_name, ' by ', percentage_change, '%') AS result_message;\nEND $$\nDELIMITER ;\n\nCALL change_credit_limit('France', 10);"},{"id":"gq_18","num":18,"star":false,"prompt":"Phân tích giỏ hàng (Basket analysis): Liệt kê tên các cặp sản phẩm xuất hiện cùng nhau trong cùng một đơn hàng từ 10 lần trở lên.","hint":"Bảng: orders, orderdetails, products · Kỹ thuật: JOIN, GROUP BY, HAVING, ORDER BY, SUBQUERY / CTE","solution":"SELECT \n    p.productName, \n    o.orderNumber,\n    SUM(od.quantityOrdered) AS total_quantity\nFROM orders o\nJOIN orderdetails od ON o.orderNumber = od.orderNumber\nJOIN products p ON od.productCode = p.productCode\nGROUP BY p.productName, o.orderNumber\nHAVING SUM(od.quantityOrdered) >= 10\nORDER BY total_quantity DESC;\n\n-- check if the above code works by validating that '1969 Dodge Charger' in order 10405 has sold 97 items\nSELECT quantityOrdered\nFROM orderdetails\nWHERE productCode = (\nSELECT productCode\nFROM products\nWHERE productName = '1969 Dodge Charger')\nAND orderNumber = 10405;"},{"id":"gq_19","num":19,"star":true,"prompt":"Báo cáo ABC: Tính doanh thu tạo ra bởi từng khách hàng dựa trên đơn hàng của họ, kèm tỷ lệ phần trăm doanh thu của khách đó trên tổng doanh thu; sắp xếp theo tên khách hàng.","hint":"Bảng: customers, orders, orderdetails · Kỹ thuật: JOIN, GROUP BY, ORDER BY, ROUND, SUBQUERY / CTE","solution":"SELECT \n\tc.customerName, \n\tSUM(od.priceEach * od.quantityOrdered) AS customer_revenue, \n    ROUND((SUM(od.priceEach * od.quantityOrdered) / (SELECT SUM(od.priceEach * od.quantityOrdered)\n\t\tFROM orders o\n        JOIN orderdetails od ON od.orderNumber = o.orderNumber)) * 100, 2) AS revenue_percentage\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN customers c ON o.customerNumber = c.customerNumber\nGROUP BY c.customerName\nORDER BY c.customerName;"},{"id":"gq_20","num":20,"star":true,"prompt":"Tính lợi nhuận tạo ra bởi từng khách hàng dựa trên đơn hàng của họ, kèm tỷ lệ phần trăm trên tổng lợi nhuận; sắp xếp theo lợi nhuận giảm dần.","hint":"Bảng: customers, orders, orderdetails, products · Kỹ thuật: JOIN, GROUP BY, ORDER BY, ROUND","solution":"SELECT\nc.customerName,\nROUND(SUM((od.priceEach - p.buyPrice) * od.quantityOrdered), 2) AS customer_profit,\nROUND((SUM((od.priceEach - p.buyPrice) * od.quantityOrdered) /\n\t(SELECT SUM((od.priceEach - p.buyPrice) * od.quantityOrdered) \n\tFROM orderdetails od\n\tJOIN products p ON od.productCode = p.productCode)) * 100, 2) AS profit_percentage\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN products p ON od.productCode = p.productCode\nJOIN customers c ON o.customerNumber = c.customerNumber\nGROUP BY c.customerName\nORDER BY customer_profit DESC;"},{"id":"gq_21","num":21,"star":false,"prompt":"Tính tổng doanh thu tạo ra bởi từng nhân viên kinh doanh dựa trên đơn hàng của các khách hàng họ phụ trách.","hint":"Bảng: customers, orders, orderdetails · Kỹ thuật: JOIN, GROUP BY, ORDER BY, ROUND","solution":"SELECT \n\tc.salesRepEmployeeNumber, \n\tROUND(SUM(od.priceEach * od.quantityOrdered), 2) AS salesrep_revenue\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN customers c ON o.customerNumber = c.customerNumber\nWHERE c.salesRepEmployeeNumber IS NOT NULL\nGROUP BY c.salesRepEmployeeNumber\nORDER BY salesrep_revenue DESC;"},{"id":"gq_22","num":22,"star":false,"prompt":"Tính tổng lợi nhuận tạo ra bởi từng nhân viên kinh doanh dựa trên đơn hàng của các khách hàng họ phụ trách; sắp xếp theo lợi nhuận giảm dần.","hint":"Bảng: customers, orders, orderdetails, products · Kỹ thuật: JOIN, GROUP BY, ORDER BY, ROUND","solution":"SELECT\n\tc.salesRepEmployeeNumber,\n\tROUND(SUM((od.priceEach - p.buyPrice) * od.quantityOrdered), 2) AS salesrep_profit\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN products p ON od.productCode = p.productCode\nJOIN customers c ON o.customerNumber = c.customerNumber\nWHERE c.salesRepEmployeeNumber IS NOT NULL\nGROUP BY c.salesRepEmployeeNumber\nORDER BY salesrep_profit DESC;"},{"id":"gq_23","num":23,"star":false,"prompt":"Tính tổng doanh thu tạo ra bởi từng sản phẩm, sắp xếp theo tên sản phẩm.","hint":"Bảng: orders, orderdetails, products · Kỹ thuật: JOIN, GROUP BY, ORDER BY, ROUND","solution":"SELECT\n\tp.productName,\n\tROUND(SUM(od.priceEach * od.quantityOrdered), 2) AS product_revenue\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN products p ON od.productCode = p.productCode\nGROUP BY p.productName\nORDER BY p.productName;"},{"id":"gq_24","num":24,"star":false,"prompt":"Tính tổng lợi nhuận tạo ra bởi từng dòng sản phẩm (productLine), sắp xếp theo lợi nhuận giảm dần.","hint":"Bảng: orders, orderdetails, products · Kỹ thuật: JOIN, GROUP BY, ORDER BY, ROUND","solution":"SELECT\n\tp.productLine,\n\tROUND(SUM((od.priceEach - p.buyPRice) * od.quantityOrdered), 2) AS productline_profit\nFROM orderdetails od\nJOIN orders o ON od.orderNumber = o.orderNumber\nJOIN products p ON od.productCode = p.productCode\nGROUP BY p.productLine\nORDER BY productline_profit DESC;"},{"id":"gq_25","num":25,"star":true,"prompt":"Phân tích cùng kỳ năm trước (SALY): Tính tỷ lệ doanh số năm 2003 so với năm 2004 của từng sản phẩm.","hint":"Bảng: orders, orderdetails, products · Kỹ thuật: JOIN, GROUP BY, ORDER BY, YEAR","solution":"SELECT\n\tp.productName,\n    p.productCode,\n    SUM(CASE WHEN YEAR(o.orderDate) = 2004 THEN od.priceEach * od.quantityOrdered ELSE 0 END) AS sales_2004,\n    SUM(CASE WHEN YEAR(o.orderDate) = 2003 THEN od.priceEach * od.quantityOrdered ELSE 0 END) AS sales_2003,\n    (SUM(CASE WHEN YEAR(o.orderDate) = 2004 THEN od.priceEach * od.quantityOrdered ELSE 0 END) /\n\t NULLIF(SUM(CASE WHEN YEAR(o.orderDate) = 2003 THEN od.priceEach * od.quantityOrdered ELSE 0 END), 0) \n    ) AS sales_ratio\nFROM products p\nJOIN orderdetails od ON p.productCode = od.productCode\nJOIN orders o ON od.orderNumber = o.orderNumber\nGROUP BY p.productCode\nORDER BY sales_ratio DESC;"},{"id":"gq_26","num":26,"star":true,"prompt":"Tính tỷ lệ tổng tiền thanh toán năm 2003 so với năm 2004 của từng khách hàng.","hint":"Bảng: customers, payments · Kỹ thuật: JOIN, GROUP BY, ORDER BY, YEAR","solution":"SELECT\n\tc.customerNumber,\n    c.customerName,\n    SUM(CASE WHEN YEAR(p.paymentDate) = 2004 THEN p.amount ELSE 0 END) AS payments_2004,\n    SUM(CASE WHEN YEAR(p.paymentDate) = 2003 THEN p.amount ELSE 0 END) AS payments_2003,\n    (SUM(CASE WHEN YEAR(p.paymentDate) = 2004 THEN p.amount ELSE 0 END) /\n     NULLIF(SUM(CASE WHEN YEAR(p.paymentDate) = 2003 THEN p.amount ELSE 0 END), 0)\n    ) AS payments_ratio\nFROM payments p\nJOIN customers c ON p.customerNumber = c.customerNumber\nGROUP BY c.customerNumber, c.customerName\nORDER BY payments_ratio DESC;"},{"id":"gq_27","num":27,"star":true,"prompt":"Tìm các sản phẩm có bán được trong năm 2003 nhưng KHÔNG bán được trong năm 2004.","hint":"Bảng: orders, orderdetails, products · Kỹ thuật: JOIN, NOT IN, IN, DISTINCT, YEAR","solution":"SELECT\n\tDISTINCT p.productName\nFROM products p\nJOIN orderdetails od ON p.productCode = od.productCode\nJOIN orders o ON od.orderNumber = o.orderNumber\nWHERE YEAR(o.orderDate) = 2003\nAND p.productCode NOT IN (\n\tSELECT\n\t\tDISTINCT p2.productCode\n    FROM products p2\n    JOIN orderdetails od2 ON p2.productCode = od2.productCode\n\tJOIN orders o2 ON od2.orderNumber = o2.orderNumber\n    WHERE YEAR(o2.orderDate) = 2004\n);\n-- In case we want to consider only shipped orders, then include the following\n-- AND o.status = 'Shipped'\n-- AND o2.status = 'Shipped'"},{"id":"gq_28","num":28,"star":true,"prompt":"Tìm các khách hàng KHÔNG có khoản thanh toán nào trong năm 2003.","hint":"Bảng: customers, payments · Kỹ thuật: LEFT JOIN, EXISTS, YEAR, SUBQUERY / CTE","solution":"SELECT c.customerNumber, c.customerName\nFROM customers c\nLEFT JOIN payments p\n\tON c.customerNumber = p.customerNumber\n    AND YEAR(p.paymentDate) = 2003\n    WHERE p.customerNumber IS NULL;\n\n-- 2nd solution using EXISTS\nSELECT c.customerNumber, c.customerName\nFROM customers c\nWHERE NOT EXISTS (\n    SELECT 1 \n    FROM payments p\n    WHERE p.customerNumber = c.customerNumber\n    AND YEAR(p.paymentDate) = 2003\n);"}]},{"id":"cs","type":"sql","short":"P8. Tương quan (4)","title":"Phần 8: ClassicModels — Truy Vấn Con Tương Quan (4 câu)","desc":"Truy vấn con tương quan: so sánh với trung bình theo tháng/năm, theo productLine, theo đơn hàng.","questions":[{"id":"cs_1","num":1,"star":true,"prompt":"Những nhân viên nào báo cáo trực tiếp cho 'Mary Patterson'?","hint":"Bảng: employees · Kỹ thuật: CONCAT, SUBQUERY / CTE","solution":"SELECT CONCAT(firstName, ' ', lastName) AS full_name\nFROM employees\nWHERE reportsTo = (\n\tSELECT employeeNumber\n\tFROM employees\n    WHERE CONCAT(firstName, ' ', lastName) = 'Mary Patterson'\n);"},{"id":"cs_2","num":2,"star":true,"prompt":"Những khoản thanh toán nào (trong bất kỳ tháng và năm nào) có giá trị lớn hơn 2 lần mức thanh toán trung bình của CHÍNH tháng và năm đó? Sắp xếp kết quả theo ngày thanh toán (paymentDate).","hint":"Bảng: payments · Kỹ thuật: ORDER BY, YEAR, MONTH","solution":"SELECT\n\tp.customerNumber,\n    p.paymentDate,\n    p.amount\nFROM payments p\nWHERE p.amount > 2 * (\n\t\tSELECT AVG(p2.amount)\n        FROM payments p2\n        WHERE MONTH(p2.paymentDate) = MONTH(p.paymentDate)\n        AND YEAR(p2.paymentDate) = YEAR(p.paymentDate)\n)\nORDER BY p.paymentDate;"},{"id":"cs_3","num":3,"star":true,"prompt":"Với từng sản phẩm, tính tỷ lệ phần trăm giá trị tồn kho của nó so với tổng giá trị tồn kho của dòng sản phẩm (productLine) chứa nó (làm tròn 2 chữ số thập phân, sắp xếp theo productLine và tỷ lệ giảm dần).","hint":"Bảng: products · Kỹ thuật: ORDER BY, ROUND, SUBQUERY / CTE","solution":"SELECT \n\tproductName,\n    productLine,\n    quantityInStock,\n    ROUND((quantityInstock / (\n\t\tSELECT SUM(p2.quantityInStock)\n        FROM products p2\n        WHERE p2.productLine = p1.productLine\n    )) * 100, 2) AS stock_percentage\nFROM products p1\nORDER BY productLine, stock_percentage DESC;"},{"id":"cs_4","num":4,"star":true,"prompt":"Với các đơn hàng có chứa nhiều hơn 2 sản phẩm, liệt kê những sản phẩm chiếm hơn 50% tổng giá trị của đơn hàng đó.","hint":"Bảng: orderdetails · Kỹ thuật: GROUP BY, HAVING, ORDER BY, IN, DISTINCT, ROUND","solution":"SELECT orderNumber, COUNT(DISTINCT productCode) AS number_of_products\nFROM orderdetails\nGROUP BY orderNumber\nHAVING number_of_products > 2\nORDER BY number_of_products DESC;\n\n-- total value of each order\nSELECT orderNumber, SUM(priceEach * quantityOrdered) AS order_value\nFROM orderdetails\nGROUP BY orderNumber\nHAVING COUNT(DISTINCT productCode) > 2\nORDER BY COUNT(DISTINCT productCode) DESC;\n\n-- value of each product within an order\nSELECT orderNumber, productCode, (priceEach * quantityOrdered) AS product_value\nFROM orderdetails;\n\nSELECT \n\tod.orderNumber, \n    od.productCode, \n    (priceEach * quantityOrdered) AS product_value,\n    (SELECT SUM(od2.priceEach * od2.quantityOrdered)\n     FROM orderdetails od2\n     WHERE od2.orderNumber = od.orderNumber) AS order_value\nFROM orderdetails od; \n\n-- Final query\t   \t\nSELECT \n\tod.orderNumber, \n    od.productCode, \n    (od.priceEach * od.quantityOrdered) AS product_value,\n    ROUND((od.priceEach * od.quantityOrdered) /\n\t\t(SELECT SUM(od2.priceEach * od2.quantityOrdered)\n\t\t FROM orderdetails od2\n\t\t WHERE od2.orderNumber = od.orderNumber) * 100, 2) AS product_percentage\nFROM orderdetails od\nWHERE\n\t(od.priceEach * od.quantityOrdered) >\n    (SELECT SUM(od2.priceEach * od2.quantityOrdered) * 0.5\n    FROM orderdetails od2\n    WHERE od2.orderNumber = od.orderNumber)\nAND od.orderNumber IN (\n\tSELECT orderNumber\n    FROM orderdetails\n    GROUP BY orderNumber\n    HAVING COUNT(DISTINCT productCode) > 2\n)\nORDER BY od.orderNumber, product_percentage DESC;"}]},{"id":"sd","type":"sql","short":"P9. Tọa độ (6)","title":"Phần 9: ClassicModels — Dữ Liệu Tọa Độ Không Gian (6 câu)","desc":"Dữ liệu tọa độ địa lý POINT (phần mở rộng, thường không ra trong đề thi).","questions":[{"id":"sd_1","num":1,"star":false,"prompt":"Những khách hàng nào nằm ở Nam bán cầu (Southern Hemisphere)? (Dựa trên cột tọa độ customerLocation).","hint":"Bảng: customers","solution":"SELECT\n\tcustomerNumber,\n    customerName,\n    ST_AsText(customerLocation) AS location\nFROM customers;\n\nSELECT\n\tcustomerNumber,\n    customerName,\n    ST_AsText(customerLocation) AS location,\n    ST_Y(customerLocation) AS latitude,\n    ST_X(customerLocation) AS longitude\nFROM customers\nWHERE ST_Y(customerLocation) < 0;"},{"id":"sd_2","num":2,"star":false,"prompt":"Những khách hàng Mỹ nào nằm ở phía Tây Nam của văn phòng New York?","hint":"Bảng: customers","solution":"SELECT COUNT(*)\nFROM customers\nWHERE customerLocation IS NULL; -- check for missing coordinates\n\nSELECT\n\tcustomerNumber,\n    customerName,\n    ST_AsText(customerLocation) AS location,\n    ST_Y(customerLocation) AS latitude,\n    ST_X(customerLocation) AS longitude\nFROM customers\nWHERE country = 'USA' -- Filter only US customers\nAND ST_Y(customerLocation) < 40.7128  -- South of NYC\nAND ST_X(customerLocation) < -74.0060 -- West of NYC\n;"},{"id":"sd_3","num":3,"star":false,"prompt":"Những khách hàng nào gần văn phòng Tokyo nhất (gần Tokyo hơn mọi văn phòng khác)?","hint":"Bảng: customers, offices · Kỹ thuật: JOIN, ORDER BY, SUBQUERY / CTE","solution":"SELECT \n    officeCode, \n    city, \n    ST_AsText(officeLocation) AS location, \n    ST_Y(officeLocation) AS latitude, \n    ST_X(officeLocation) AS longitude\nFROM offices\nWHERE city = 'Tokyo';\n\n-- Distance to Tokyo\nSELECT\n\tc.customerNumber,\n    c.customerName,\n    ST_Distance(c.customerLocation, o.officeLocation) AS distance_to_tokyo\nFROM customers c\nJOIN offices o ON o.city = 'Tokyo'\nORDER BY distance_to_tokyo ASC;\n\n-- final query\nSELECT \n    c.customerNumber, \n    c.customerName, \n    ST_Distance(c.customerLocation, o.officeLocation) AS distance_to_tokyo\nFROM customers c\nJOIN offices o ON o.city = 'Tokyo'\nWHERE ST_Distance(c.customerLocation, o.officeLocation) <= ALL (\n\tSELECT ST_Distance(c.customerLocation, o2.officeLocation)\n    FROM offices o2\n)\nORDER BY distance_to_tokyo ASC;"},{"id":"sd_4","num":4,"star":false,"prompt":"Khách hàng Pháp nào ở xa văn phòng Paris nhất?","hint":"Bảng: customers, offices · Kỹ thuật: JOIN, ORDER BY","solution":"SELECT\n\tc.customerNumber,\n    c.customerName,\n    ST_Distance(c.customerLocation, o.officeLocation) AS distance_to_paris\nFROM customers c\nJOIN offices o ON o.city = 'Paris'\nWHERE c.country = 'France' -- Only French customers\nAND ST_Distance(c.customerLocation, o.officeLocation) = (\n\tSELECT MAX(ST_Distance(c2.customerLocation, o.officeLocation))\n    FROM customers c2\n    WHERE c2.country = 'France'\n)   \nORDER BY distance_to_paris DESC;"},{"id":"sd_5","num":5,"star":false,"prompt":"Khách hàng nào nằm ở vị trí cực Bắc nhất?","hint":"Bảng: customers","solution":"SELECT\n\tcustomerNumber,\n    customerName,\n    ST_Y(customerLocation) AS latitude, \n    ST_X(customerLocation) AS longitude\nFROM customers\nWHERE ST_Y(customerLocation) = (\n\tSELECT MAX(ST_Y(customerLocation))\n    FROM customers);"},{"id":"sd_6","num":6,"star":false,"prompt":"Khoảng cách theo đường chim bay (tính bằng km) giữa văn phòng Paris và văn phòng Boston là bao nhiêu?","hint":"Bảng: offices","solution":"SELECT \n\t(ACOS(SIN(ST_Y(paris.officeLocation) * PI() / 180) * SIN(ST_Y(boston.officeLocation) * PI() / 180) +\n          COS(ST_Y(paris.officeLocation) * PI() / 180) * COS(ST_Y(boston.officeLocation) * PI() / 180) *\n          COS((ST_X(paris.officeLocation) - ST_X(boston.officeLocation)) * PI() / 180)) * 180 / PI()) * 60 * 1.8532 \n    AS distance_km\nFROM offices paris, offices boston\nWHERE paris.city = 'Paris' \nAND boston.city = 'Boston';"}]}];
+    const SECTIONS = [...PDF_SECTIONS, ...CM82_SECTIONS];
+
+    const STORAGE_KEY = 'classicmodels_full_106_quiz_v1';
+    let state = {
+      activeSection: 'pdf_mcq',
+      answers: {},      // mcq: number index; sql: 'ok' | 'retry'
+      drafts: {},       // sql textarea drafts
+      openHints: {},
+      openSols: {},
+      onlyWrong: false,
+      onlyStar: false,
+      query: ''
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved && typeof saved === 'object') {
+        state.answers = saved.answers || {};
+        state.drafts = saved.drafts || {};
+        if (SECTIONS.some(s => s.id === saved.activeSection)) {
+          state.activeSection = saved.activeSection;
+        }
+      }
+    } catch {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeSection: state.activeSection,
+          answers: state.answers,
+          drafts: state.drafts
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function isQuestionDone(sec, q) {
+      return state.answers[q.id] !== undefined;
+    }
+
+    function isQuestionCorrect(sec, q) {
+      if (sec.type === 'sql') return state.answers[q.id] === 'ok';
+      return state.answers[q.id] === q.answer;
+    }
+
+    function isQuestionWrong(sec, q) {
+      if (state.answers[q.id] === undefined) return false;
+      return !isQuestionCorrect(sec, q);
+    }
+
+    function getSecStats(sec) {
+      let done = 0, ok = 0;
+      for (const q of sec.questions) {
+        if (isQuestionDone(sec, q)) {
+          done++;
+          if (isQuestionCorrect(sec, q)) ok++;
+        }
+      }
+      return { total: sec.questions.length, done, ok };
+    }
+
+    function render() {
+      let totalAll = 0, doneAll = 0, okAll = 0;
+      for (const sec of SECTIONS) {
+        const st = getSecStats(sec);
+        totalAll += st.total;
+        doneAll += st.done;
+        okAll += st.ok;
+      }
+
+      document.getElementById('global-score').textContent = `${okAll} / ${totalAll}`;
+      document.getElementById('global-progress-label').textContent = `Đã làm ${doneAll} / ${totalAll} câu · Đúng/Đạt: ${okAll}`;
+      document.getElementById('global-progress-bar').style.width = `${totalAll ? Math.round((doneAll / totalAll) * 100) : 0}%`;
+
+      // Tabs
+      const tabsEl = document.getElementById('section-tabs');
+      tabsEl.innerHTML = '';
+      SECTIONS.forEach(sec => {
+        const st = getSecStats(sec);
+        const active = sec.id === state.activeSection;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = [
+          'px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition cursor-pointer flex items-center gap-1.5',
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+            : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+        ].join(' ');
+        btn.innerHTML = `<span>${escapeHtml(sec.short)}</span><span class="font-mono opacity-80">${st.ok}/${st.total}</span>`;
+        btn.onclick = () => {
+          state.activeSection = sec.id;
+          state.onlyWrong = false;
+          state.onlyStar = false;
+          state.query = '';
+          document.getElementById('search-input').value = '';
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        tabsEl.appendChild(btn);
+      });
+
+      const secIdx = SECTIONS.findIndex(s => s.id === state.activeSection);
+      const sec = SECTIONS[secIdx];
+      const st = getSecStats(sec);
+
+      document.getElementById('section-title').textContent = sec.title;
+      document.getElementById('section-desc').textContent = sec.desc;
+      document.getElementById('section-stat').textContent = `Đạt ${st.ok}/${st.total} · Đã làm ${st.done}`;
+
+      const starBtn = document.getElementById('btn-filter-star');
+      starBtn.textContent = state.onlyStar ? 'Đang lọc ⭐ sát đề' : 'Chỉ câu ⭐ sát đề';
+      starBtn.classList.toggle('border-[var(--primary)]', state.onlyStar);
+
+      const wrongBtn = document.getElementById('btn-filter-wrong');
+      wrongBtn.textContent = state.onlyWrong ? 'Đang lọc câu sai' : 'Chỉ câu sai / cần ôn';
+      wrongBtn.classList.toggle('border-[var(--primary)]', state.onlyWrong);
+
+      const kw = state.query.trim().toLowerCase();
+      const visible = sec.questions.filter(q => {
+        if (state.onlyStar && !q.star) return false;
+        if (state.onlyWrong && !isQuestionWrong(sec, q)) return false;
+        if (kw) {
+          const hay = `${q.prompt} ${q.code || ''} ${q.hint || ''} ${q.tag || ''} ${(q.options || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-2">
+            <div class="text-sm font-semibold text-[var(--foreground)]">Không có câu nào khớp bộ lọc hiện tại.</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Thử tắt bộ lọc hoặc xóa từ khóa tìm kiếm để xem đủ các câu trong phần này.</p>
+          </div>
+        `;
+      } else {
+        visible.forEach(q => {
+          if (sec.type === 'sql') {
+            container.appendChild(renderSqlCard(sec, q));
+          } else {
+            container.appendChild(renderMcqCard(sec, q));
+          }
+        });
+      }
+
+      const prevBtn = document.getElementById('btn-prev-sec');
+      const nextBtn = document.getElementById('btn-next-sec');
+      prevBtn.disabled = secIdx === 0;
+      nextBtn.disabled = secIdx === SECTIONS.length - 1;
+      document.getElementById('footer-sec-indicator').textContent = `Phần ${secIdx + 1} / ${SECTIONS.length}`;
+    }
+
+    function renderMcqCard(sec, q) {
+      const chosen = state.answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const isCorrect = isAnswered && chosen === q.answer;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const card = document.createElement('article');
+      card.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3';
+
+      let statusBadge = '';
+      if (isAnswered) {
+        statusBadge = isCorrect
+          ? `<span class="px-2 py-0.5 rounded text-xs font-semibold" style="color: var(--success); border: 1px solid var(--success);">Đúng</span>`
+          : `<span class="px-2 py-0.5 rounded text-xs font-semibold" style="color: var(--error); border: 1px solid var(--error);">Sai</span>`;
+      }
+
+      const codeBlock = q.code
+        ? `<pre class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-mono text-[var(--code-foreground)] overflow-x-auto leading-relaxed"><code>${escapeHtml(q.code)}</code></pre>`
+        : '';
+
+      const optionsHtml = q.options.map((opt, oi) => {
+        let cls = 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]';
+        let style = '';
+        if (isAnswered) {
+          if (oi === q.answer) {
+            cls = 'bg-[var(--secondary)]';
+            style = 'border-color: var(--success); box-shadow: inset 3px 0 0 var(--success);';
+          } else if (oi === chosen) {
+            cls = 'bg-[var(--secondary)]';
+            style = 'border-color: var(--error); box-shadow: inset 3px 0 0 var(--error);';
+          } else {
+            cls = 'border-[var(--border)] bg-[var(--background)] opacity-60';
+          }
+        }
+        const isSqlOpt = opt.includes('SELECT ') || opt.includes('ALTER ');
+        return `
+          <button type="button" data-oi="${oi}" style="${style}"
+            class="opt-btn w-full text-left p-3 rounded-lg border transition cursor-pointer flex items-start gap-2.5 ${cls}">
+            <span class="shrink-0 w-5 h-5 rounded-full border border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-xs font-bold font-mono text-[var(--foreground)] mt-0.5">${letters[oi]}</span>
+            <span class="min-w-0 flex-1 text-xs sm:text-sm leading-relaxed ${isSqlOpt ? 'font-mono whitespace-pre-wrap break-words' : ''}">${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const scratchHtml = sec.type === 'mcq_sql'
+        ? `<div class="space-y-2 pt-1">
+             <textarea class="draft-box w-full min-h-[72px] p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-mono text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+               placeholder="Gõ nháp câu lệnh SQL của bạn vào đây trước khi chọn đáp án...">${escapeHtml(state.drafts[q.id] || '')}</textarea>
+             <div class="flex flex-wrap gap-2 text-xs">
+               <button type="button" class="btn-hint px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer">
+                 ${state.openHints[q.id] ? 'Ẩn gợi ý' : 'Gợi ý bảng & kỹ thuật'}
+               </button>
+               <button type="button" class="btn-sol px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--primary)] cursor-pointer">
+                 ${state.openSols[q.id] ? 'Ẩn SQL chuẩn' : 'Xem SQL chuẩn'}
+               </button>
+             </div>
+             ${state.openHints[q.id] ? `<div class="p-2.5 rounded-lg bg-[var(--secondary)] text-xs text-[var(--muted-foreground)]">${escapeHtml(q.hint)}</div>` : ''}
+             ${state.openSols[q.id] ? `<pre class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-mono text-[var(--code-foreground)] overflow-x-auto leading-relaxed"><code>${escapeHtml(q.solution)}</code></pre>` : ''}
+           </div>`
+        : '';
+
+      const explainHtml = isAnswered
+        ? `<div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs leading-relaxed space-y-1">
+             <div class="font-semibold" style="color: ${isCorrect ? 'var(--success)' : 'var(--warning)'};">
+               ${isCorrect ? 'Chính xác!' : `Đáp án đúng là ${letters[q.answer]}.`} Giải thích:
+             </div>
+             <div class="text-[var(--foreground)]">${escapeHtml(q.explain)}</div>
+           </div>`
+        : '';
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold font-mono text-[var(--primary)]">Q${q.num}</span>
+            ${q.star ? `<span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-xs font-semibold" style="color: var(--warning);">⭐ Sát đề</span>` : ''}
+            <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-xs text-[var(--muted-foreground)]">${escapeHtml(q.tag)}</span>
+          </div>
+          ${statusBadge}
+        </div>
+        <p class="text-sm font-medium text-[var(--foreground)] leading-relaxed">${escapeHtml(q.prompt)}</p>
+        ${codeBlock}
+        <div class="space-y-2">${optionsHtml}</div>
+        ${explainHtml}
+        ${scratchHtml}
+      `;
+
+      card.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.onclick = () => {
+          state.answers[q.id] = Number(btn.getAttribute('data-oi'));
+          saveState();
+          render();
+        };
+      });
+
+      const ta = card.querySelector('.draft-box');
+      if (ta) {
+        ta.oninput = () => {
+          state.drafts[q.id] = ta.value;
+          saveState();
+        };
+      }
+      const hb = card.querySelector('.btn-hint');
+      if (hb) hb.onclick = () => { state.openHints[q.id] = !state.openHints[q.id]; render(); };
+      const sb = card.querySelector('.btn-sol');
+      if (sb) sb.onclick = () => { state.openSols[q.id] = !state.openSols[q.id]; render(); };
+
+      return card;
+    }
+
+    function renderSqlCard(sec, q) {
+      const status = state.answers[q.id]; // 'ok' | 'retry' | undefined
+      const card = document.createElement('article');
+      card.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3';
+
+      let badge = '';
+      if (status === 'ok') {
+        badge = `<span class="px-2 py-0.5 rounded text-xs font-semibold" style="color: var(--success); border: 1px solid var(--success);">Đã làm được ✓</span>`;
+      } else if (status === 'retry') {
+        badge = `<span class="px-2 py-0.5 rounded text-xs font-semibold" style="color: var(--error); border: 1px solid var(--error);">Cần ôn lại ↺</span>`;
+      }
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold font-mono text-[var(--primary)]">Câu ${q.num}</span>
+            ${q.star ? `<span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-xs font-semibold" style="color: var(--warning);">⭐ Sát đề</span>` : ''}
+          </div>
+          ${badge}
+        </div>
+        <p class="text-sm font-medium text-[var(--foreground)] leading-relaxed">${escapeHtml(q.prompt)}</p>
+        <textarea class="draft-box w-full min-h-[76px] p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-mono text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+          placeholder="Tự viết câu lệnh MySQL của bạn ở đây (tự động lưu)...">${escapeHtml(state.drafts[q.id] || '')}</textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn-hint px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer">
+              ${state.openHints[q.id] ? 'Ẩn gợi ý' : 'Gợi ý bảng & từ khóa'}
+            </button>
+            <button type="button" class="btn-sol px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--primary)] font-medium cursor-pointer">
+              ${state.openSols[q.id] ? 'Ẩn đáp án SQL' : 'Xem đáp án SQL chuẩn'}
+            </button>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" class="btn-ok px-2.5 py-1.5 rounded-lg border cursor-pointer transition font-medium ${status === 'ok' ? 'bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]'}" style="${status === 'ok' ? 'border-color: var(--success); color: var(--success);' : ''}">
+              ✓ Làm được
+            </button>
+            <button type="button" class="btn-retry px-2.5 py-1.5 rounded-lg border cursor-pointer transition font-medium ${status === 'retry' ? 'bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]'}" style="${status === 'retry' ? 'border-color: var(--error); color: var(--error);' : ''}">
+              ↺ Cần ôn lại
+            </button>
+          </div>
+        </div>
+        ${state.openHints[q.id] ? `<div class="p-2.5 rounded-lg bg-[var(--secondary)] text-xs text-[var(--muted-foreground)]">${escapeHtml(q.hint)}</div>` : ''}
+        ${state.openSols[q.id] ? `<pre class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-mono text-[var(--code-foreground)] overflow-x-auto leading-relaxed"><code>${escapeHtml(q.solution)}</code></pre>` : ''}
+      `;
+
+      const ta = card.querySelector('.draft-box');
+      ta.oninput = () => { state.drafts[q.id] = ta.value; saveState(); };
+      card.querySelector('.btn-hint').onclick = () => { state.openHints[q.id] = !state.openHints[q.id]; render(); };
+      card.querySelector('.btn-sol').onclick = () => { state.openSols[q.id] = !state.openSols[q.id]; render(); };
+      card.querySelector('.btn-ok').onclick = () => {
+        state.answers[q.id] = state.answers[q.id] === 'ok' ? undefined : 'ok';
+        if (state.answers[q.id] === undefined) delete state.answers[q.id];
+        saveState(); render();
+      };
+      card.querySelector('.btn-retry').onclick = () => {
+        state.answers[q.id] = state.answers[q.id] === 'retry' ? undefined : 'retry';
+        if (state.answers[q.id] === undefined) delete state.answers[q.id];
+        saveState(); render();
+      };
+
+      return card;
+    }
+
+    document.getElementById('search-input').oninput = (e) => {
+      state.query = e.target.value;
+      render();
+    };
+    document.getElementById('btn-filter-star').onclick = () => {
+      state.onlyStar = !state.onlyStar;
+      render();
+    };
+    document.getElementById('btn-filter-wrong').onclick = () => {
+      state.onlyWrong = !state.onlyWrong;
+      render();
+    };
+    document.getElementById('btn-reset-section').onclick = () => {
+      const sec = SECTIONS.find(s => s.id === state.activeSection);
+      sec.questions.forEach(q => { delete state.answers[q.id]; });
+      state.onlyWrong = false;
+      saveState(); render();
+    };
+    document.getElementById('btn-reset-all').onclick = () => {
+      state.answers = {};
+      state.onlyWrong = false;
+      saveState(); render();
+    };
+    document.getElementById('btn-prev-sec').onclick = () => {
+      const i = SECTIONS.findIndex(s => s.id === state.activeSection);
+      if (i > 0) {
+        state.activeSection = SECTIONS[i - 1].id;
+        state.onlyWrong = false; state.onlyStar = false; state.query = '';
+        document.getElementById('search-input').value = '';
+        saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    document.getElementById('btn-next-sec').onclick = () => {
+      const i = SECTIONS.findIndex(s => s.id === state.activeSection);
+      if (i < SECTIONS.length - 1) {
+        state.activeSection = SECTIONS[i + 1].id;
+        state.onlyWrong = false; state.onlyStar = false; state.query = '';
+        document.getElementById('search-input').value = '';
+        saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    render();
+  </script>
+</body>
+</html>
